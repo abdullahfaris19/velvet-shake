@@ -132,7 +132,7 @@ function Hero() {
 
       </div>
 
-      <div className="flavour-selector" id="flavours">
+      <div className="flavour-selector">
 
         {flavours.map((item, index) => (
           <button

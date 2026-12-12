@@ -1,8 +1,13 @@
 
 import { useState } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import {
+  FiMenu,
+  FiX,
+  FiShoppingBag
+} from 'react-icons/fi';
 
-function Navbar() {
+function Navbar({ cartCount, openCart }) {
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -11,15 +16,6 @@ function Navbar() {
       <a href="#home" className="logo">
         VELVET<span>SHAKE.</span>
       </a>
-
-      <button
-        className="mobile-menu"
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation"
-        aria-expanded={menuOpen}
-      >
-        {menuOpen ? <FiX /> : <FiMenu />}
-      </button>
 
       <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
 
@@ -41,9 +37,27 @@ function Navbar() {
 
       </div>
 
-      <a href="#flavours" className="nav-btn">
-        Explore Menu ↗
-      </a>
+      <div className="nav-actions">
+
+        <button
+          className="cart-button"
+          onClick={openCart}
+          aria-label={`Open cart, ${cartCount} items`}
+        >
+          <FiShoppingBag />
+          <span>{cartCount}</span>
+        </button>
+
+        <button
+          className="mobile-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
+
+      </div>
 
     </nav>
   );
