@@ -1,4 +1,4 @@
-
+import Customiser from './components/Customiser';
 import { useState, useEffect } from 'react';
 
 import Navbar from './components/Navbar';
@@ -87,6 +87,8 @@ function App() {
 
       <Flavours addToCart={addToCart} />
 
+      <Customiser addToCart={addToCart} />
+
       <Cart
         cart={cart}
         isOpen={cartOpen}
@@ -98,3 +100,4 @@ function App() {
 }
 
 export default App;
+

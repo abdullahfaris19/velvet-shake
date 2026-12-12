@@ -76,7 +76,13 @@ function Cart({
 
                   <h3>{item.name}</h3>
 
-                  <p>Rs. {item.price}</p>
+                    {item.custom && (
+                    <p className="cart-custom-details">
+                    {item.description}
+                                        </p>
+                )}
+
+                    <p>Rs. {item.price}</p>
 
                   <div className="quantity-controls">
 
