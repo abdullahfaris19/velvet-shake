@@ -9,6 +9,10 @@ import Cart from './components/Cart';
 import Marquee from './components/Marquee';
 import Story from './components/Story';
 import Footer from './components/Footer';
+import Loader from './components/Loader';
+import LiquidDivider from './components/LiquidDivider';
+import ScrollProgress from './components/ScrollProgress';
+import useAnimations from './hooks/useAnimations';
 
 import './App.css';
 
@@ -25,6 +29,7 @@ function App() {
   });
 
   const [cartOpen, setCartOpen] = useState(false);
+  useAnimations(cartOpen);
 
   useEffect(() => {
     localStorage.setItem(
@@ -81,8 +86,14 @@ function App() {
   );
 
   
+
+
 return (
   <>
+    <Loader />
+
+    <ScrollProgress />
+
     <Navbar
       cartCount={cartCount}
       openCart={() => setCartOpen(true)}
@@ -94,11 +105,26 @@ return (
 
     <Flavours addToCart={addToCart} />
 
+    <LiquidDivider
+      from="#FFF3E0"
+      to="#390B36"
+    />
+
     <Customiser addToCart={addToCart} />
+
+    <LiquidDivider
+      from="#390B36"
+      to="#FF9100"
+    />
 
     <Marquee />
 
     <Story />
+
+    <LiquidDivider
+      from="#FFF3E0"
+      to="#F50057"
+    />
 
     <Footer />
 
@@ -110,6 +136,7 @@ return (
     />
   </>
 );
+
 }
 
 export default App;

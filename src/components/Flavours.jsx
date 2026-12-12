@@ -2,6 +2,12 @@
 import { useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
 import products from '../data/products';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function Flavours({ addToCart }) {
 
@@ -13,6 +19,36 @@ function Flavours({ addToCart }) {
     'Chocolate',
     'Classic'
   ];
+
+  const gridRef = useRef(null);
+
+useGSAP(() => {
+
+  if (
+    window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+  ) return;
+
+  gsap.from('.product-card', {
+    y: 50,
+    opacity: 0,
+    scale: 0.95,
+    duration: 0.7,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: gridRef.current,
+      start: 'top 90%',
+      once: true
+    }
+  });
+
+}, {
+  scope: gridRef,
+  dependencies: [category],
+  revertOnUpdate: true
+});
 
   const filteredProducts =
     category === 'All'
@@ -52,7 +88,7 @@ function Flavours({ addToCart }) {
 
       </div>
 
-      <div className="products-grid">
+      <div className="products-grid" ref={gridRef}>
 
         {filteredProducts.map(product => (
 

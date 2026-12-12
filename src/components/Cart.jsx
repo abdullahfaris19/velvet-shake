@@ -27,7 +27,11 @@ function Cart({
         onClick={closeCart}
       ></div>
 
-      <aside className="cart-panel" aria-label="Shopping cart">
+      <aside
+  className="cart-panel"
+  aria-label="Shopping cart"
+  data-lenis-prevent
+                        >
 
         <div className="cart-header">
 
