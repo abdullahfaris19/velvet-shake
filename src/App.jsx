@@ -6,6 +6,10 @@ import Hero from './components/Hero';
 import Flavours from './components/Flavours';
 import Cart from './components/Cart';
 
+import Marquee from './components/Marquee';
+import Story from './components/Story';
+import Footer from './components/Footer';
+
 import './App.css';
 
 function App() {
@@ -76,27 +80,36 @@ function App() {
     0
   );
 
-  return (
-    <>
-      <Navbar
-        cartCount={cartCount}
-        openCart={() => setCartOpen(true)}
-      />
+  
+return (
+  <>
+    <Navbar
+      cartCount={cartCount}
+      openCart={() => setCartOpen(true)}
+    />
 
-      <Hero />
+    <Hero />
 
-      <Flavours addToCart={addToCart} />
+    <Marquee />
 
-      <Customiser addToCart={addToCart} />
+    <Flavours addToCart={addToCart} />
 
-      <Cart
-        cart={cart}
-        isOpen={cartOpen}
-        closeCart={() => setCartOpen(false)}
-        updateQuantity={updateQuantity}
-      />
-    </>
-  );
+    <Customiser addToCart={addToCart} />
+
+    <Marquee />
+
+    <Story />
+
+    <Footer />
+
+    <Cart
+      cart={cart}
+      isOpen={cartOpen}
+      closeCart={() => setCartOpen(false)}
+      updateQuantity={updateQuantity}
+    />
+  </>
+);
 }
 
 export default App;
