@@ -2005,3 +2005,84 @@ input:focus-visible {
   }
 
 }
+
+
+/* =========================
+   FINAL WEBSITE POLISH
+========================= */
+
+::selection {
+  background: #FF9100;
+  color: #390B36;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF3E0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F50057;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #390B36;
+}
+
+@media (max-width: 480px) {
+
+  .product-info h3 {
+    font-size: 25px;
+  }
+
+  .custom-total h3 {
+    font-size: 32px;
+  }
+
+  .cart-panel {
+    padding: 18px;
+  }
+
+  .footer-links h3 {
+    font-size: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

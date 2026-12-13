@@ -1,16 +1,94 @@
-# React + Vite
+# 🥤 VELVET SHAKE
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Thick Shakes. Good Vibes.**
 
-Currently, two official plugins are available:
+An immersive, responsive milkshake website featuring bold typography, vibrant colours, interactive product customisation and premium scroll animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Inspired by the CHURN website experience and developed with an original visual identity.
 
-## React Compiler
+## 🌐 Live Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+https://abdullahfaris19.github.io/velvet-shake/
 
-## Expanding the ESLint configuration
+## 📸 Website Preview
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Velvet Shake Preview](public/images/preview.png)
+
+## ✨ Features
+
+- Animated hero section with flavour switching
+- Responsive navigation
+- Filterable milkshake product menu
+- Interactive shopping cart
+- Persistent cart using localStorage
+- Build-your-own milkshake customiser
+- Dynamic price calculation
+- Smooth scrolling with Lenis
+- GSAP scroll-triggered animations
+- Parallax and magnetic button effects
+- Liquid-style section transitions
+- Animated loading screen
+- Scroll-based manifesto typography
+- Melting-style footer
+- Responsive mobile, tablet and desktop layouts
+
+## 🛠️ Technologies Used
+
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- GSAP
+- ScrollTrigger
+- Lenis
+- React Icons
+- Git and GitHub
+- GitHub Pages
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+`git clone https://github.com/abdullahfaris19/velvet-shake.git`
+
+Navigate to the project folder:
+
+`cd velvet-shake`
+
+Install dependencies:
+
+`npm install`
+
+Start the development server:
+
+`npm run dev`
+
+Create a production build:
+
+`npm run build`
+
+## 🎨 Design Inspiration
+
+Inspired by CHURN from Scrolltide.
+
+Velvet Shake uses its own branding, colour palette, interface components and implementation.
+
+## 📌 Project Status
+
+This is a frontend portfolio project. Shopping cart functionality and product customisation are implemented. Payment processing, order management and newsletter backend integration are not included.
+
+## 👨‍💻 Developer
+
+**Abdullah Faris**
+
+BSc in Management and Information Technology Undergraduate
+
+South Eastern University of Sri Lanka
+
+- Portfolio: https://abdullahfaris19.github.io/
+- GitHub: https://github.com/abdullahfaris19
+
+---
+
+Designed and developed as a creative frontend development project.
