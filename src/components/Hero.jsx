@@ -2,261 +2,159 @@
 import { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-
-import {
-  FiArrowUpRight,
-  FiChevronLeft,
-  FiChevronRight
-} from 'react-icons/fi';
-
-import CinematicVideo from './CinematicVideo';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 gsap.registerPlugin(useGSAP);
 
 const flavours = [
   {
-    id: 1,
     name: 'Strawberry Cloud',
-    title: 'BERRY',
-    subtitle: 'DREAMY.',
-    description:
-      'Fresh strawberries blended into a thick, creamy dream. Sweet, fruity and unapologetically extra.',
     image: 'strawberry.png',
-    video: 'strawberry.mp4',
-    color: '#F50057',
+    background: '#F50057',
     accent: '#FFB5D0',
-    price: 850
+    description: 'Real strawberries. Silky cream. Pure happiness.'
   },
   {
-    id: 2,
     name: 'Choco Crush',
-    title: 'CHOCOLATE',
-    subtitle: 'OBSESSION.',
-    description:
-      'Rich chocolate, creamy goodness and a little extra indulgence in every delicious sip.',
     image: 'chocolate.png',
-    video: 'chocolate.mp4',
-    color: '#542B20',
+    background: '#542B20',
     accent: '#E8B88A',
-    price: 850
+    description: 'Rich chocolate. Thick texture. Ultimate indulgence.'
   },
   {
-    id: 3,
     name: 'Mango Sunrise',
-    title: 'TROPICAL',
-    subtitle: 'GOODNESS.',
-    description:
-      'Golden mangoes blended into a refreshing tropical escape. Sunshine in every sip.',
     image: 'mango.png',
-    video: 'mango.mp4',
-    color: '#FF9100',
+    background: '#FF9100',
     accent: '#FFF0A3',
-    price: 850
+    description: 'Golden mangoes. Tropical vibes. Sunshine in a glass.'
   }
 ];
 
 function Hero() {
 
   const [active, setActive] = useState(0);
-
-  const heroRef = useRef(null);
+  const container = useRef(null);
 
   const flavour = flavours[active];
 
-  function nextFlavour() {
-
-    setActive(previous =>
-      (previous + 1) % flavours.length
-    );
-
-  }
-
-  function previousFlavour() {
-
-    setActive(previous =>
-      (previous - 1 + flavours.length)
-      % flavours.length
-    );
-
-  }
-
   useGSAP(() => {
 
-    if (
-      window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-    ) return;
+    gsap.from('.hero-heading', {
+      y: 80,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out'
+    });
 
-    gsap.fromTo(
-      '.cinematic-hero-copy > *',
-      {
-        y: 35,
-        opacity: 0
-      },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out'
-      }
-    );
+    gsap.from('.hero-image', {
+      scale: 0.7,
+      rotation: -15,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'back.out(1.5)'
+    });
 
-    gsap.fromTo(
-      '.cinematic-container',
-      {
-        scale: 0.94,
-        opacity: 0
-      },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.9,
-        ease: 'power3.out'
-      }
-    );
+    gsap.from('.hero-details', {
+      x: 50,
+      opacity: 0,
+      duration: 0.8
+    });
 
   }, {
-    scope: heroRef,
+    scope: container,
     dependencies: [active],
     revertOnUpdate: true
   });
 
   return (
     <section
-      className="hero cinematic-hero"
       id="home"
-      ref={heroRef}
+      ref={container}
+      className="hero"
       style={{
-        backgroundColor: flavour.color,
-        '--hero-accent': flavour.accent
+        backgroundColor: flavour.background,
+        '--accent': flavour.accent
       }}
     >
 
-      <div className="cinematic-hero-layout">
+      <div className="hero-content">
 
-        {/* Left side: Product information */}
-
-        <div className="cinematic-hero-copy">
-
-          <span className="cinematic-eyebrow">
-            THICK SHAKES. GOOD VIBES.
+        <div className="hero-heading">
+          <span className="eyebrow">
+            NOT YOUR AVERAGE SHAKE
           </span>
 
-          <h1 className="cinematic-title">
-
-            <span>{flavour.title}</span>
-
-            <span className="cinematic-title-accent">
-              {flavour.subtitle}
-            </span>
-
+          <h1>
+            EVERY<br />
+            SIP HAS<br />
+            A <span>STORY.</span>
           </h1>
 
-          <h2 className="cinematic-flavour-name">
-            {flavour.name}
-          </h2>
+          <a href="#flavours" className="hero-btn">
+            Find Your Flavour <FiArrowUpRight />
+          </a>
+        </div>
 
-          <p className="cinematic-description">
-            {flavour.description}
-          </p>
+        <div className="hero-visual">
 
-          <div className="cinematic-hero-actions">
+          <div className="hero-circle"></div>
 
-            <a
-              href="#flavours"
-              className="hero-btn cinematic-shop-button"
-            >
-              Explore Flavours
-              <FiArrowUpRight />
-            </a>
+          <div className="decor star-one">✦</div>
+          <div className="decor star-two">✧</div>
+          <div className="decor star-three">✦</div>
 
-            <span className="cinematic-price">
-              Rs. {flavour.price}
-            </span>
+          <img
+            key={flavour.image}
+            src={`${import.meta.env.BASE_URL}images/${flavour.image}`}
+            alt={flavour.name}
+            className="hero-image"
+          />
 
+          <div className="quality-stamp">
+            100%<br />GOOD<br />VIBES
           </div>
 
         </div>
 
-        {/* Right side: Cinematic video */}
+        <div className="hero-details">
 
-        <div className="hero-visual cinematic-hero-visual">
+          <span className="flavour-number">
+            0{active + 1} / 03
+          </span>
 
-          <CinematicVideo
-            key={flavour.id}
-            flavour={flavour}
-          />
+          <h2>{flavour.name}</h2>
+
+          <p>{flavour.description}</p>
+
+          <span className="price">Rs. 850</span>
 
         </div>
 
       </div>
 
-      {/* Flavour navigation */}
+      <div className="flavour-selector">
 
-      <div className="cinematic-navigation">
+        {flavours.map((item, index) => (
+          <button
+            key={item.name}
+            className={`flavour-option ${
+              active === index ? 'selected' : ''
+            }`}
+            onClick={() => setActive(index)}
+            aria-pressed={active === index}
+          >
 
-        <button
-          type="button"
-          className="cinematic-arrow"
-          onClick={previousFlavour}
-          aria-label="Previous flavour"
-        >
-          <FiChevronLeft />
-        </button>
+            <span
+              className="flavour-dot"
+              style={{ background: item.background }}
+            ></span>
 
-        <div className="cinematic-flavour-selector">
+            <span>{item.name}</span>
 
-          {flavours.map((item, index) => (
+            <FiArrowUpRight />
 
-            <button
-              type="button"
-              key={item.id}
-              className={`cinematic-flavour-option ${
-                active === index ? 'active' : ''
-              }`}
-              onClick={() => setActive(index)}
-              aria-pressed={active === index}
-            >
-
-              <span
-                className="cinematic-flavour-dot"
-                style={{
-                  backgroundColor: item.accent
-                }}
-              ></span>
-
-              <span>{item.name}</span>
-
-            </button>
-
-          ))}
-
-        </div>
-
-        <button
-          type="button"
-          className="cinematic-arrow"
-          onClick={nextFlavour}
-          aria-label="Next flavour"
-        >
-          <FiChevronRight />
-        </button>
-
-      </div>
-
-      <div className="cinematic-counter">
-
-        <strong>
-          {String(active + 1).padStart(2, '0')}
-        </strong>
-
-        <span>/</span>
-
-        <span>
-          {String(flavours.length).padStart(2, '0')}
-        </span>
+          </button>
+        ))}
 
       </div>
 

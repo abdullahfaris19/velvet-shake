@@ -51,16 +51,16 @@ export default function useAnimations(cartOpen) {
 
         // Hero milkshake parallax
         gsap.to('.hero-visual', {
-  y: 60,
-  scale: 0.95,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '.hero',
-    start: 'top top',
-    end: 'bottom top',
-    scrub: 1
-  }
-});
+          y: 100,
+          rotation: 8,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+          }
+        });
 
         // Animated hero background
         gsap.to('.hero-circle', {
@@ -164,4 +164,3 @@ export default function useAnimations(cartOpen) {
   }, []);
 
 }
-
